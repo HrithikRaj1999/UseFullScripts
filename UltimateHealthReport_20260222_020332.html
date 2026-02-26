@@ -1,0 +1,78 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Hardware Health & Lifespan Report</title>
+    <style>
+        :root {
+            --bg: #f4f7fb; --text: #1e293b; --card-bg: #ffffff;
+            --border: #e2e8f0; --primary: #8b5cf6;
+            --healthy: #10b981; --warning: #f59e0b; --critical: #ef4444; --info: #3b82f6;
+            --healthy-bg: #ecfdf5; --warning-bg: #fffbeb; --critical-bg: #fef2f2; --info-bg: #eff6ff;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0f172a; --text: #f8fafc; --card-bg: #1e293b;
+                --border: #334155; --primary: #a78bfa;
+                --healthy-bg: #064e3b; --warning-bg: #78350f; --critical-bg: #7f1d1d; --info-bg: #1e3a8a;
+            }
+        }
+        body { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); padding: 20px; line-height: 1.6; margin: 0; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        .header { text-align: center; margin-bottom: 2rem; padding: 2rem 0; border-bottom: 2px solid var(--border); }
+        h1 { margin: 0; color: var(--primary); font-size: 2.5rem; }
+        .subtitle { color: #64748b; margin-top: 0.5rem; font-size: 1.1rem; }
+        
+        .card { 
+            background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; 
+            padding: 24px; margin-bottom: 24px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            display: grid; grid-template-columns: 1fr; gap: 16px; position: relative; overflow: hidden;
+        }
+        .card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; }
+        .card.healthy::before { background: var(--healthy); }
+        .card.warning::before { background: var(--warning); }
+        .card.critical::before { background: var(--critical); }
+        .card.info::before { background: var(--info); }
+        
+        .status-badge {
+            position: absolute; top: 24px; right: 24px; padding: 4px 12px; border-radius: 9999px; font-weight: 600; font-size: 0.85rem;
+        }
+        .healthy .status-badge { background: var(--healthy-bg); color: var(--healthy); }
+        .warning .status-badge { background: var(--warning-bg); color: var(--warning); }
+        .critical .status-badge { background: var(--critical-bg); color: var(--critical); }
+        .info .status-badge { background: var(--info-bg); color: var(--info); }
+        
+        .card-title { font-size: 1.4rem; font-weight: 600; margin: 0; padding-right: 100px; display: flex; align-items: center; gap: 10px; }
+        .card-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+        .data-point { background: var(--bg); padding: 12px; border-radius: 8px; border: 1px solid var(--border); }
+        .data-label { font-size: 0.80rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; display: block; }
+        .data-value { font-size: 1.05rem; font-weight: 500; word-break: break-word; }
+        
+        .deep-comment { 
+            margin-top: 16px; padding: 16px; border-radius: 8px; font-size: 0.95rem;
+            background: rgba(139, 92, 246, 0.05); border-left: 4px solid var(--primary);
+        }
+        .deep-comment strong { color: var(--primary); display: block; margin-bottom: 4px; }
+    </style>
+</head>
+<body>
+<div class='container'>
+    <div class='header'>
+        <h1>[ Ultimate Hardware Health Check ]</h1>
+    </div>
+<div class='card healthy'><div class='status-badge'>Healthy</div><h2 class='card-title'>[MB] Motherboard & BIOS</h2><div class='card-content'><div class='data-point'><span class='data-label'>Motherboard Model</span><span class='data-value'>LENOVO LNVNB161216</span></div><div class='data-point'><span class='data-label'>BIOS Version</span><span class='data-value'>LZCN44WW</span></div><div class='data-point'><span class='data-label'>BIOS Release Date</span><span class='data-value'>2025-12-17</span></div><div class='data-point'><span class='data-label'>BIOS Age</span><span class='data-value'>0.2 Years</span></div></div><div class='deep-comment'><strong>ðŸ’¡ Internet Benchmark & Life Expectancy:</strong>The Motherboard is the central nervous system of your PC. Motherboards can last 7-10+ years. However, BIOS updates are critical for security and stability. A BIOS that is older than 3 years (Warning) means it may lack security patches (like Spectre/Meltdown fixes) or support for modern OS features. If it is 6+ years old (Critical), the laptop is officially reaching its end-of-life support cycle.</div></div>
+<div class='card healthy'><div class='status-badge'>Healthy</div><h2 class='card-title'>[CPU] Processor (CPU) & OS Health</h2><div class='card-content'><div class='data-point'><span class='data-label'>Processor Model</span><span class='data-value'>12th Gen Intel(R) Core(TM) i5-12450H</span></div><div class='data-point'><span class='data-label'>Current Load</span><span class='data-value'>16%</span></div><div class='data-point'><span class='data-label'>System Uptime</span><span class='data-value'>0.1 Days (1.4 Hours)</span></div><div class='data-point'><span class='data-label'>Cores/Logical</span><span class='data-value'>8 Cores / 12 Threads</span></div></div><div class='deep-comment'><strong>ðŸ’¡ Internet Benchmark & Life Expectancy:</strong>CPUs are the most robust component in a computer, regularly lasting over 10-15 years before physical failure. An idle load under 15% is perfect. However, system uptime severely affects software stability. Windows thrives on being 'Restarted' (NOT 'Shut Down') every 7-14 days to clear out memory leaks and reset driver states. High uptime causes severe lag.</div></div>
+<div class='card healthy'><div class='status-badge'>Healthy</div><h2 class='card-title'>[GPU] Graphics & Video (GPU)</h2><div class='card-content'><div class='data-point'><span class='data-label'>Intel(R) UHD Graphics</span><span class='data-value'>RAM: 2048 MB | Status: OK | Driver: 32.0.101.6733</span></div><div class='data-point'><span class='data-label'>NVIDIA GeForce RTX 4050 Laptop GPU</span><span class='data-value'>RAM: 4095 MB | Status: OK | Driver: 32.0.15.8180</span></div></div><div class='deep-comment'><strong>ðŸ’¡ Internet Benchmark & Life Expectancy:</strong>Dedicated GPUs typically last 4-7 years of heavy gaming/rendering before thermal paste degradation or VRAM failure. Integrated GPUs (built into the CPU) last as long as the CPU (10+ years). Driver version is crucial here - if your status says anything other than 'OK' (like 'Error'), your GPU drivers are corrupt or the physical chip is dying.</div></div>
+<div class='card healthy'><div class='status-badge'>Healthy</div><h2 class='card-title'>[RAM] System Memory (RAM)</h2><div class='card-content'><div class='data-point'><span class='data-label'>Total Memory</span><span class='data-value'>15.73 GB</span></div><div class='data-point'><span class='data-label'>Used Memory</span><span class='data-value'>12.21 GB (77.6%)</span></div><div class='data-point'><span class='data-label'>Available Memory</span><span class='data-value'>3.52 GB</span></div></div><div class='deep-comment'><strong>ðŸ’¡ Internet Benchmark & Life Expectancy:</strong>RAM modules rarely die and can last a lifetime. However, having insufficient RAM forces the PC to 'page' (use your storage drive as slow, temporary RAM). Operating constantly above 80% usage places extreme wear-and-tear on your SSD and drastically cuts down its lifespan while causing severe lag. 16GB is the current internet benchmark for a stutter-free Windows experience.</div></div>
+<div class='card healthy'><div class='status-badge'>Healthy</div><h2 class='card-title'>[DISK] Storage & Drive Health</h2><div class='card-content'><div class='data-point'><span class='data-label'>Drive (Micron MTFDKCD512TFK)</span><span class='data-value'>476.9 GB (SSD) - Health: Healthy</span></div><div class='data-point'><span class='data-label'>Drive (Seagate BUP Slim)</span><span class='data-value'>1863 GB (Unspecified) - Health: Healthy</span></div><div class='data-point'><span class='data-label'>C: Volume</span><span class='data-value'>18.8% Free (89.4 GB Left)</span></div><div class='data-point'><span class='data-label'>D: Volume</span><span class='data-value'>52.8% Free (984.5 GB Left)</span></div></div><div class='deep-comment'><strong>ðŸ’¡ Internet Benchmark & Life Expectancy:</strong>SSDs degrade based on Terabytes Written (TBW); most modern NVMe SSDs last 5-10 years under normal use. HDDs (spinning disks) typically fail mechanically after 3-5 years. The biggest SSD killer is running out of space: SSD wear-leveling algorithms require at least 15-20% empty space. If you run a drive at 95%+ capacity, you aggressively accelerate its physical death.</div></div>
+<div class='card info'><div class='status-badge'>Informational</div><h2 class='card-title'>[BAT] Battery Lifecycle</h2><div class='card-content'><div class='data-point'><span class='data-label'>Battery Status</span><span class='data-value'>Not Detected or Desktop PC</span></div></div><div class='deep-comment'><strong>ðŸ’¡ Internet Benchmark & Life Expectancy:</strong>Standard desktop PCs do not have built-in batteries. If you are on a laptop and seeing this, the battery's communication firmware (SMBus/EC) may be failing to report WMI data to Windows, or it is completely dead.</div></div>
+<div class='card healthy'><div class='status-badge'>Healthy</div><h2 class='card-title'>[NET] Network & Connectivity (NIC)</h2><div class='card-content'><div class='data-point'><span class='data-label'>Realtek RTL8852BE WiFi 6 802.11ax PCIe Adapter</span><span class='data-value'>Status: Up | Speed: 866.7 Mbps | MAC: D0-39-57-AF-65-DD</span></div><div class='data-point'><span class='data-label'>Realtek PCIe GbE Family Controller</span><span class='data-value'>Status: Disconnected | Speed: 0 bps | MAC: BC-EC-A0-0A-AD-BF</span></div></div><div class='deep-comment'><strong>ðŸ’¡ Internet Benchmark & Life Expectancy:</strong>Network Interface Cards (Wi-Fi chips, Ethernet ports) typically outlive the laptop itself. However, Wi-Fi chips can occasionally suffer from driver corruption or heat death. Connecting over 5GHz Wi-Fi should show speeds over 300 Mbps, while Gigabit Ethernet shows 1 Gbps. A 'Disconnected' status simply means you aren't plugged into that specific port/network.</div></div>
+<div class='card healthy'><div class='status-badge'>Healthy</div><h2 class='card-title'>[AUD] Audio & Peripherals (USB/BT)</h2><div class='card-content'><div class='data-point'><span class='data-label'>Intel® Smart Sound Technology for Bluetooth® Audio</span><span class='data-value'>Status: OK</span></div><div class='data-point'><span class='data-label'>Nahimic VAD</span><span class='data-value'>Status: OK</span></div><div class='data-point'><span class='data-label'>NVIDIA Virtual Audio Device (Wave Extensible) (WDM)</span><span class='data-value'>Status: OK</span></div><div class='data-point'><span class='data-label'>Nahimic Easy Surround device</span><span class='data-value'>Status: OK</span></div><div class='data-point'><span class='data-label'>Realtek High Definition Audio(SST)</span><span class='data-value'>Status: OK</span></div><div class='data-point'><span class='data-label'>Nahimic mirroring device</span><span class='data-value'>Status: OK</span></div><div class='data-point'><span class='data-label'>NVIDIA High Definition Audio</span><span class='data-value'>Status: OK</span></div></div><div class='deep-comment'><strong>ðŸ’¡ Internet Benchmark & Life Expectancy:</strong>Audio drivers and USB hubs (Bluetooth included) are notorious for software-level failure after major Windows updates. If everything states 'OK', your soundcards and USB chips are functioning perfectly. Any Critical/Warning here indicates a deeply corrupted driver (Code 43) or an explicitly broken/loose accessory plugged into your USB ports.</div></div>
+<div class='card critical'><div class='status-badge'>Critical</div><h2 class='card-title'>[REL] Motherboard & Reliability Events</h2><div class='card-content'><div class='data-point'><span class='data-label'>Kernel Power 41 (Abrupt Losses)</span><span class='data-value'>6</span></div><div class='data-point'><span class='data-label'>Event 6008 (Unexpected Shutoffs)</span><span class='data-value'>6</span></div><div class='data-point'><span class='data-label'>WHEA (Hardware Faults)</span><span class='data-value'>813</span></div></div><div class='deep-comment'><strong>ðŸ’¡ Internet Benchmark & Life Expectancy:</strong>Windows maintains low-level fault logs. 'WHEA' strictly refers to catastrophic physical hardware faults (CPU Cache failures, PCIe bus errors, RAM bit flips). You should ideally see 0 of these. 'Kernel-Power 41' happens when the motherboard forcibly loses power before Windows can save its state. This can be caused by power outages, holding the power button, thermal emergency trips, or a dying power supply. Frequent Power 41s leads to permanent file-system corruption.</div></div>
+</div>
+<script>
+    console.log('Ultimate System Health Report Generated Successfully');
+</script>
+</body>
+</html>
